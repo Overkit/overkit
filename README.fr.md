@@ -1,4 +1,4 @@
-﻿# Overkit — All-in-One Overlay for Palworld
+# Overkit — All-in-One Overlay for Palworld
 
 > 🇬🇧 **[English version here → README.md](README.md)**
 
@@ -18,29 +18,37 @@ Overkit est un overlay tout-en-un et gratuit pour Palworld. Tout se passe **dans
 | **Palbox** | Tous les Pals possédés (boîte + équipe + travailleurs) avec noms localisés, genre, niveau, **IVs étiquetés** et passifs. Recherche plein texte, tri |
 | **Audit de base** | Alertes faim et santé mentale pour chaque travailleur de base (⚠ sous 50 %, 🛑 sous 25 %) |
 | **Checklist de craft** | Une recette et une quantité → ce qui manque dans tout l'inventaire → quels Pals lâchent les matériaux manquants |
-| **Accouplement inversé** | Un Pal cible → toutes les paires de parents (formule CombiRank officielle + les 258 combos uniques), avec les paires **réalisables avec la vraie Palbox (genres inclus)** en tête |
+| **Accouplement inversé** | Un Pal cible → toutes les paires de parents (formule CombiRank officielle + les combos uniques), avec les paires **réalisables avec la vraie Palbox (genres inclus)** en tête |
 | **Carte & routing de farm** | Carte stylisée avec bases, position live, spots de spawn de n'importe quelle espèce (jour/nuit, agrégés, triés par distance) — envoi d'un spot en cible HUD, la distance défile en courant |
+| **Cards — fabrique les tiennes** ✨ | Crée ton propre panneau sans écrire de code : choisis un bloc (compter / lister / alerter / afficher une valeur), une source et des filtres, regarde l'aperçu en direct, enregistre. Tes cards vivent hors du dossier d'installation et survivent aux mises à jour |
 
 Le panneau interactif s'ouvre avec **F6** (remappable) et libère le curseur. Une icône de zone de notification (près de l'horloge) donne accès aux réglages, au journal et à la fermeture.
 
 ## Prérequis
 
 - Windows 10/11 x64
+- **[.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0/runtime)** — installeur Microsoft, une seule fois
 - Palworld en **fenêtré sans bordure** (le plein écran exclusif masque tout overlay)
 - [UE4SS — RE-UE4SS Okaetsu experimental-palworld](https://github.com/Okaetsu/RE-UE4SS/releases/tag/experimental-palworld)
 - Testé sur la version **Game Pass (WinGDK)** build `1.10.1103.0`. La version Steam devrait fonctionner (chemins différents, voir plus bas) mais reste **non testée**
 
 ## Installation
 
-1. **Installer UE4SS** (sauter si déjà installé) :
-   télécharger `UE4SS-Palworld.zip` depuis le lien ci-dessus et extraire `dwmapi.dll` + le dossier `ue4ss` dans le dossier des binaires du jeu :
+1. **Installer le .NET 8 Desktop Runtime** si ce n'est pas déjà fait (lien ci-dessus — choisir *Exécuter des applications de bureau*, x64).
+2. **Installer UE4SS** (sauter si déjà installé) : télécharger `UE4SS-Palworld.zip` depuis le lien ci-dessus et extraire `dwmapi.dll` + le dossier `ue4ss` dans le dossier des binaires du jeu :
    - Steam : `Palworld\Pal\Binaries\Win64\`
    - Game Pass : `Palworld\Content\Pal\Binaries\WinGDK\` (appli Xbox → Palworld → Gérer → Fichiers → Parcourir)
-2. **Installer la sonde Overkit** : depuis la [dernière release](../../releases), copier le dossier `PalworldMod/OverkitProbe` dans `...\ue4ss\Mods\`.
-3. **Lancer l'overlay** : extraire le dossier `Overkit` n'importe où et lancer `Overkit.Host.exe`. Il s'installe dans la zone de notification et attend le jeu.
-4. Lancer Palworld (fenêtré sans bordure), charger une partie — le HUD apparaît en haut à gauche, **F6** ouvre le panneau.
+3. **Installer la sonde Overkit** : depuis la [dernière release](../../releases), copier le dossier `PalworldMod/OverkitProbe` dans `...\ue4ss\Mods\`.
+4. **Lancer l'overlay** : extraire le dossier `Overkit` n'importe où et lancer `Overkit.Host.exe`. Il s'installe dans la zone de notification et attend le jeu.
+5. Lancer Palworld (fenêtré sans bordure), charger une partie — le HUD apparaît en haut à gauche, **F6** ouvre le panneau.
 
-> ℹ️ Ouvrir la boîte à Pals une fois par session de jeu permet au jeu de matérialiser toutes les pages — Overkit affiche un compteur honnête `X/Y synchronisés` d'ici là.
+> ℹ️ Ouvrir la boîte à Pals une fois par session permet au jeu de matérialiser toutes les pages — Overkit affiche un compteur honnête `X/Y synchronisés` d'ici là.
+
+## Fabriquer ses propres Cards
+
+Ouvre le panneau (**F6**) → **＋ Créer une card**. Choisis ce que tu veux (compter quelque chose, afficher une liste, être alerté, afficher une valeur du jeu), une source et des filtres facultatifs — l'éditeur écrit les expressions à ta place et affiche le résultat sur tes vraies données. Enregistre, et ta card devient un onglet immédiatement.
+
+Une Card est un simple fichier JSON rangé dans `%LOCALAPPDATA%\Overkit\Cards` : elle survit aux mises à jour d'Overkit, et la partager avec un autre joueur revient à lui envoyer le fichier.
 
 ## Limitations connues (alpha)
 
@@ -51,12 +59,9 @@ Le panneau interactif s'ouvre avec **F6** (remappable) et libère le curseur. Un
 - Version Steam non testée ; mode client multijoueur non testé (les données côté serveur y sont partiellement indisponibles, par conception)
 - Performances : aucun impact FPS mesurable observé (~700 fps inchangés sur la machine de dev), mesure formelle P95/P99 à venir
 
-## Statut open source
-
-Le **socle** de l'overlay (sonde in-game, application host, pipeline de données) est actuellement en **sources fermées** le temps que l'alpha se stabilise. L'**écosystème d'add-ons** — SDK, modules, cards et registre communautaire — est conçu pour être open source et sera publié au fur et à mesure. Ce dépôt héberge les releases publiques, la documentation et, plus tard, l'écosystème ouvert.
 ## Crédits & aspects légaux
 
 - Construit sur [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) et le [fork Palworld d'Okaetsu](https://github.com/Okaetsu/RE-UE4SS) (MIT)
+- Les binaires d'Overkit sont distribués sous la licence incluse dans le paquet (gratuit pour usage personnel)
 - Les fichiers du dataset sont des données transformées dérivées de Palworld, © Pocketpair — distribuées comme le font les wikis et calculateurs communautaires, et retirables sur demande. Les assets du jeu (icônes, image de carte) ne sont jamais redistribués
-- Overkit est gratuit. C'est un projet de fans, sans affiliation avec Pocketpair
-
+- Overkit est un projet de fans, sans affiliation avec Pocketpair
